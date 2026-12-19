@@ -5,56 +5,109 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sales Tracker</title>
 <style>
+:root{--bg:#f6f6f7;--tx:#1f2328;--card:#fff;--sub:#666;--bd:#ddd;--msgs:#fafafa;--otro:#fff;--otrobd:#e3e3e3;--inp:#fff;--sys:#888}
+html.dark{--bg:#121214;--tx:#e8e8ea;--card:#1d1d21;--sub:#a0a0a8;--bd:#3a3a40;--msgs:#16161a;--otro:#2a2a30;--otrobd:#34343a;--inp:#26262b;--sys:#8a8a92}
 *{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f6f6f7;color:#1f2328}
-header{background:#d7262e;color:#fff;padding:16px 20px;display:flex;align-items:center;justify-content:space-between}
-header h1{font-size:18px;margin:0}
+body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--tx)}
+#modo{margin:0 0 0 8px;padding:4px 10px;font-size:15px;background:rgba(255,255,255,.2);border-radius:99px}
+#err{display:none;background:#fff3f3;color:#a31b21;font-size:12px;padding:8px 14px;white-space:pre-wrap}
+header.top{background:#d7262e;color:#fff;padding:16px 20px;display:flex;align-items:center;justify-content:space-between}
+header.top h1{font-size:18px;margin:0}
 #estado{font-size:13px;background:rgba(255,255,255,.2);padding:4px 12px;border-radius:99px}
 #estado.ok{background:#fff;color:#d7262e;font-weight:700}
 main{max-width:720px;margin:0 auto;padding:16px}
-.card{background:#fff;border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.card{background:var(--card);border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
 .card h2{margin:0 0 6px;font-size:16px;color:#d7262e}
-.card p{margin:0 0 10px;font-size:13px;color:#666}
+.card p{margin:0 0 10px;font-size:13px;color:var(--sub)}
 label{font-size:13px;font-weight:600;display:block;margin:10px 0 4px}
-input{width:100%;border:1px solid #ddd;border-radius:10px;padding:10px;font-size:15px;font-family:inherit}
+input[type=text],input[type=password],input:not([type]){width:100%;border:1px solid var(--bd);border-radius:10px;padding:10px;font-size:15px;font-family:inherit;background:var(--inp);color:var(--tx)}
 button{background:#d7262e;color:#fff;border:0;border-radius:10px;padding:11px 18px;font-size:15px;font-weight:600;cursor:pointer;margin-top:14px}
 button:active{opacity:.8}
+button:disabled{opacity:.5}
 #chat{display:none}
-#msgs{height:55vh;min-height:300px;overflow-y:auto;background:#fafafa;border-radius:10px;padding:10px;margin-bottom:10px}
-.m{max-width:80%;padding:8px 12px;border-radius:14px;margin:6px 0;font-size:14px;word-wrap:break-word;white-space:pre-wrap}
+#msgs{height:55vh;min-height:300px;overflow-y:auto;background:var(--msgs);border-radius:10px;padding:10px;margin-bottom:10px}
+.m{max-width:82%;padding:8px 12px;border-radius:14px;margin:6px 0;font-size:14px;word-wrap:break-word;white-space:pre-wrap}
 .m small{display:block;font-size:10px;opacity:.7;margin-top:2px}
 .yo{background:#d7262e;color:#fff;margin-left:auto;border-bottom-right-radius:4px}
-.otro{background:#fff;border:1px solid #e3e3e3;border-bottom-left-radius:4px}
-.sys{text-align:center;font-size:12px;color:#888;margin:8px 0}
-.row{display:flex;gap:8px}
+.otro{background:var(--otro);border:1px solid var(--otrobd);border-bottom-left-radius:4px}
+.sys{text-align:center;font-size:12px;color:var(--sys);margin:8px 0}
+.row{display:flex;gap:6px;align-items:stretch}
+.row input{flex:1;min-width:0}
 .row button{margin:0}
+.row button.ic{background:var(--inp);color:#d7262e;border:1px solid #d7262e;padding:0 12px;font-size:18px}
+.m img.foto{max-width:100%;max-height:300px;border-radius:10px;display:block;cursor:zoom-in;margin-bottom:4px}
+.file{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.06);border-radius:10px;padding:8px 10px;margin-bottom:4px}
+.yo .file{background:rgba(255,255,255,.18)}
+.file .ico{font-size:26px}
+.file .info{min-width:0;flex:1}
+.file .nm{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file .sz{font-size:11px;opacity:.75}
+.fbtn{display:flex;gap:6px;margin-bottom:4px}
+.fbtn button{margin:0;padding:6px 12px;font-size:13px;border-radius:8px;background:var(--inp);color:#d7262e;border:1px solid #d7262e}
+.m a{color:inherit;text-decoration:underline;word-break:break-all}
+.m .del{margin:0 0 0 6px;padding:0 4px;background:none;color:inherit;font-size:11px;border-radius:0;opacity:.6}
+.limp{display:flex;gap:6px;margin-bottom:10px}
+.limp select{flex:1;min-width:0;border:1px solid var(--bd);border-radius:10px;padding:8px;font-size:13px;background:var(--inp);color:var(--tx)}
+.limp button{margin:0;padding:8px 12px;font-size:13px;background:var(--inp);color:#d7262e;border:1px solid #d7262e}
+#ovImg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:60;align-items:center;justify-content:center}
+#ovImg img{max-width:96vw;max-height:96vh}
+#ovApp{display:none;position:fixed;inset:0;background:var(--card);z-index:50;flex-direction:column}
+#ovApp .ovh{background:#d7262e;color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#ovApp .ovh span.t{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ovApp .ovh button{margin:0;padding:7px 12px;font-size:13px;background:#fff;color:#d7262e}
+#ovApp .aviso{background:#fff3f3;color:#a31b21;font-size:12px;padding:6px 14px}
+#ovApp iframe{flex:1;border:0;width:100%;background:#fff}
 </style>
+<script>
+(function(){var m=null;try{m=localStorage.getItem('chat_modo')}catch(e){}
+if(m==='dark'||(!m&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')})();
+function verErr(t){var e=document.getElementById('err');if(!e)return;e.style.display='block';e.textContent+=(e.textContent?'\n':'')+'Error: '+t}
+window.addEventListener('error',function(e){verErr((e.message||'script')+(e.filename?' ('+e.filename.split('/').pop()+':'+e.lineno+')':''))});
+window.addEventListener('unhandledrejection',function(e){verErr(e.reason&&(e.reason.code||e.reason.message)||String(e.reason))});
+setTimeout(function(){if(!window.__appOK)verErr('La app no terminó de cargar. Ábrela con el enlace en Safari (no desde Archivos o WhatsApp) y recarga.')},8000);
+</script>
 </head>
 <body>
-<header><h1>Sales Tracker</h1><span id="estado">Sin conectar</span></header>
+<header class="top"><h1>Sales Tracker</h1><span><span id="estado">Sin conectar</span><button id="modo" title="Modo oscuro">🌙</button></span></header>
+<div id="err"></div>
 <main>
   <div id="login" class="card">
     <h2>Entrar a una sala</h2>
     <p>Ambos escriben el mismo nombre de sala y la misma clave. El historial se guarda.</p>
-    <label>Tu nombre</label><input id="nombre" maxlength="20" placeholder="Ej: Eddie">
-    <label>Sala</label><input id="sala" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="Ej: casa">
+    <label>Tu nombre</label><input id="nombre" type="text" maxlength="20" placeholder="Ej: Eddie">
+    <label>Sala</label><input id="sala" type="text" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="Ej: casa">
     <label>Clave</label><input id="clave" type="text" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="Una clave que solo ustedes sepan">
     <button id="btnEntrar">Entrar</button>
   </div>
 
   <div id="chat" class="card">
     <h2 id="titulo">Sala</h2>
+    <div class="limp">
+      <select id="selLimp"><option value="0">Borrar todo</option><option value="7">Borrar de más de 7 días</option><option value="30">Borrar de más de 30 días</option></select>
+      <button id="btnLimp">🧹 Limpiar sala</button>
+    </div>
     <div id="msgs"></div>
     <div class="row">
-      <input id="txt" placeholder="Escribe un mensaje..." autocomplete="off">
+      <button class="ic" id="btnFoto" title="Foto">📷</button>
+      <button class="ic" id="btnArch" title="Adjuntar archivo">📎</button>
+      <input id="txt" type="text" placeholder="Mensaje o pie de foto/archivo..." autocomplete="off">
       <button id="btnEnviar">Enviar</button>
     </div>
+    <input id="inFoto" type="file" accept="image/*" hidden>
+    <input id="inArch" type="file" hidden multiple>
   </div>
 </main>
 
+<div id="ovImg"><img id="bigImg" alt=""></div>
+<div id="ovApp">
+  <div class="ovh"><span class="t" id="ovTit"></span><span><button id="ovDl">Descargar</button> <button id="ovX">Cerrar</button></span></div>
+  <div class="aviso">Solo abre archivos de personas de confianza. Si la app necesita guardar datos, descárgala y ábrela aparte.</div>
+  <iframe id="fr" sandbox="allow-scripts allow-forms allow-modals allow-downloads allow-popups"></iframe>
+</div>
+
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getFirestore,collection,addDoc,query,orderBy,limitToLast,onSnapshot,serverTimestamp}
+import {initializeFirestore,collection,addDoc,query,orderBy,limitToLast,onSnapshot,serverTimestamp,doc,deleteDoc,getDocs,writeBatch,where}
   from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const firebaseConfig={
@@ -66,18 +119,22 @@ const firebaseConfig={
   appId:"1:780854182376:web:821b0b4efa22b71afba45d"
 };
 
-const db=getFirestore(initializeApp(firebaseConfig));
+const db=initializeFirestore(initializeApp(firebaseConfig),{experimentalAutoDetectLongPolling:true});
 const $=id=>document.getElementById(id);
-const yoId=Math.random().toString(36).slice(2);
-let col,key,nombre;
+// identificador fijo por celular: asi tus mensajes viejos salen siempre de tu lado
+let yoId;try{yoId=localStorage.getItem('chat_yoid')}catch(e){}
+if(!yoId){yoId=Math.random().toString(36).slice(2);try{localStorage.setItem('chat_yoid',yoId)}catch(e){}}
+let col,key,nombre,enviando=false;
 const vistos=new Set();
 
-const b64=u=>btoa(String.fromCharCode(...u));
+// ==CORE==
+const MAXC=880000; // largo maximo del mensaje cifrado (las reglas aceptan < 900000)
+const te=new TextEncoder(), td=new TextDecoder();
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
 const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 
 async function derivar(sala,clave){
-  const te=new TextEncoder();
   const h=await crypto.subtle.digest('SHA-256',te.encode('topic|'+sala+'|'+clave));
   const id=hex(h).slice(0,40);
   const base=await crypto.subtle.importKey('raw',te.encode(clave),'PBKDF2',false,['deriveKey']);
@@ -86,24 +143,53 @@ async function derivar(sala,clave){
     base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
   return id;
 }
-async function cifrar(obj){
+async function cifrar(u8){
   const iv=crypto.getRandomValues(new Uint8Array(12));
-  const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(obj))));
+  const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,u8));
   const out=new Uint8Array(12+ct.length);out.set(iv);out.set(ct,12);
   return b64(out);
 }
 async function descifrar(s){
   const raw=unb64(s);
-  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},key,raw.slice(12));
-  return JSON.parse(new TextDecoder().decode(pt));
+  return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},key,raw.slice(12)));
 }
+// formato nuevo: [4 bytes largo del encabezado][encabezado JSON][contenido]
+function pack(h,body){
+  const hb=te.encode(JSON.stringify(h));
+  body=body||new Uint8Array(0);
+  const out=new Uint8Array(4+hb.length+body.length);
+  new DataView(out.buffer).setUint32(0,hb.length);
+  out.set(hb,4);out.set(body,4+hb.length);
+  return out;
+}
+function unpack(u8){
+  if(u8[0]===0x7B)return {h:JSON.parse(td.decode(u8)),body:null}; // mensajes viejos: JSON directo
+  const n=new DataView(u8.buffer,u8.byteOffset,u8.byteLength).getUint32(0);
+  return {h:JSON.parse(td.decode(u8.slice(4,4+n))),body:u8.slice(4+n)};
+}
+async function gz(u8){
+  if(typeof CompressionStream==='undefined')return null;
+  const s=new Blob([u8]).stream().pipeThrough(new CompressionStream('gzip'));
+  return new Uint8Array(await new Response(s).arrayBuffer());
+}
+async function gunz(u8){
+  const s=new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return new Uint8Array(await new Response(s).arrayBuffer());
+}
+// ==/CORE==
+
+const fmt=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(0)+' KB':(n/1048576).toFixed(1)+' MB';
+const esHtml=(f,m)=>/\.html?$/i.test(f||'')||m==='text/html';
+const esPdf=(f,m)=>/\.pdf$/i.test(f||'')||m==='application/pdf';
+const icono=(f,m)=>esHtml(f,m)?'🧩':esPdf(f,m)?'📕':/\.(xlsx?|csv)$/i.test(f||'')?'📊':/\.(docx?|txt)$/i.test(f||'')?'📝':'📄';
 
 async function entrar(){
   nombre=$('nombre').value.trim()||'Anónimo';
   const sala=$('sala').value.trim().toLowerCase(),clave=$('clave').value.trim().toLowerCase();
   if(!sala||!clave){alert('Escribe sala y clave');return}
   try{localStorage.setItem('chat_nombre',nombre);localStorage.setItem('chat_sala',sala)}catch(e){}
-  const id=await derivar(sala,clave);
+  let id;
+  try{id=await derivar(sala,clave)}catch(e){verErr('cifrado no disponible: '+(e.message||e)+'. Abre la app desde el enlace https.');return}
   $('login').style.display='none';$('chat').style.display='block';
   $('titulo').textContent='Sala: '+sala+'  ·  ID '+id.slice(4,10).toUpperCase();
   col=collection(db,'salas',id,'mensajes');
@@ -111,16 +197,22 @@ async function entrar(){
 }
 
 function escuchar(){
-  const q=query(col,orderBy('ts'),limitToLast(300));
+  const q=query(col,orderBy('ts'),limitToLast(150));
   onSnapshot(q,async snap=>{
     $('estado').textContent='Conectado';$('estado').className='ok';
     for(const ch of snap.docChanges()){
+      if(ch.type==='removed'){
+        vistos.delete(ch.doc.id);
+        const el=$('msgs').querySelector('[data-id="'+ch.doc.id+'"]');
+        if(el)el.remove();
+        continue;
+      }
       if(ch.type!=='added'||vistos.has(ch.doc.id))continue;
       vistos.add(ch.doc.id);
       try{
-        const m=await descifrar(ch.doc.data().c);
-        burbuja(m.n,m.t,m.id===yoId?'yo':'otro',m.ts);
-      }catch(e){/* mensaje con otra clave: se ignora */}
+        const {h,body}=unpack(await descifrar(ch.doc.data().c));
+        await mostrar(h,body,ch.doc.id);
+      }catch(e){/* mensaje con otra clave o formato desconocido: se ignora */}
     }
   },err=>{
     $('estado').textContent='Error';$('estado').className='';
@@ -128,30 +220,208 @@ function escuchar(){
   });
 }
 
-async function enviar(){
-  const t=$('txt').value.trim();
-  if(!t)return;
-  $('txt').value='';
-  try{
-    const c=await cifrar({id:yoId,n:nombre,t,ts:Date.now()});
-    await addDoc(col,{c,ts:serverTimestamp()});
-  }catch(e){sys('No se pudo enviar: '+(e.code||e.message))}
+function hdr(k,extra,t){return Object.assign({id:yoId,n:nombre,t:t!==undefined?t:$('txt').value.trim(),ts:Date.now(),k},extra||{})}
+// en iPhone el autocorrector vuelve a escribir el texto si se borra mientras escribe: soltar el cuadro, borrar y volver
+function limpiarTxt(){const i=$('txt');i.blur();i.value='';setTimeout(()=>{i.value='';i.focus()},60)}
+async function subir(h,body){
+  const c=await cifrar(pack(h,body));
+  if(c.length>MAXC)throw new Error('GRANDE');
+  // no esperar la confirmacion del servidor: si la red es lenta, la app no se traba
+  addDoc(col,{c,ts:serverTimestamp()}).catch(fallo);
+}
+function fallo(e){
+  if(e.message==='GRANDE')sys('Muy pesado: el máximo es unos 600 KB (ya comprimido).');
+  else if(e.code==='permission-denied')sys('Rechazado por las reglas de Firebase (revisa que digan 900000).');
+  else sys('No se pudo enviar: '+(e.code||e.message));
 }
 
-function burbuja(n,t,cls,ts){
-  const d=document.createElement('div');d.className='m '+cls;
-  d.textContent=t;
+async function enviarTexto(){
+  const t=$('txt').value.trim();
+  if(!t||enviando)return;
+  enviando=true;
+  limpiarTxt();
+  try{await subir(hdr('t',null,t))}catch(e){fallo(e);if(!$('txt').value)$('txt').value=t}
+  enviando=false;
+}
+
+function cargarImg(file){
+  return new Promise((ok,no)=>{
+    const u=URL.createObjectURL(file),im=new Image();
+    im.onload=()=>ok(im);im.onerror=no;im.src=u;
+  });
+}
+async function enviarFoto(file){
+  if(enviando)return;
+  enviando=true;sys('Enviando foto…');
+  try{
+    let bmp;
+    try{bmp=await createImageBitmap(file,{imageOrientation:'from-image'})}catch(e){bmp=await cargarImg(file)}
+    const W=bmp.naturalWidth||bmp.width,H=bmp.naturalHeight||bmp.height;
+    // comprime hasta ~200 KB: baja la calidad y, si hace falta, el tamaño
+    const OBJETIVO=200000;
+    let max=1400,q=.8,listo=false;
+    for(let i=0;i<12&&!listo;i++){
+      const sc=Math.min(1,max/Math.max(W,H));
+      const cv=document.createElement('canvas');
+      cv.width=Math.round(W*sc);cv.height=Math.round(H*sc);
+      const cx=cv.getContext('2d');
+      cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);
+      cx.drawImage(bmp,0,0,cv.width,cv.height);
+      const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',q));
+      const body=new Uint8Array(await blob.arrayBuffer());
+      if(body.length>OBJETIVO&&i<11){
+        if(q>.52)q-=.08;else max=Math.round(max*.85);
+        continue;
+      }
+      try{await subir(hdr('img',{m:'image/jpeg',f:'foto.jpg'}),body);listo=true}
+      catch(e){if(e.message!=='GRANDE')throw e;max=Math.round(max*.8);q=.5}
+    }
+    if(!listo)throw new Error('GRANDE');
+    limpiarTxt();
+  }catch(e){fallo(e)}
+  enviando=false;
+}
+async function enviarArchivo(file){
+  if(enviando)return;
+  enviando=true;sys('Enviando '+file.name+'…');
+  try{
+    let body=new Uint8Array(await file.arrayBuffer()),z=0;
+    const g=await gz(body);
+    if(g&&g.length<body.length){body=g;z=1}
+    await subir(hdr('file',{m:file.type||'application/octet-stream',f:file.name,s:file.size,z}),body);
+    limpiarTxt();
+  }catch(e){fallo(e)}
+  enviando=false;
+}
+
+function nuevo(cls){const d=document.createElement('div');d.className='m '+cls;return d}
+function conLinks(t){
+  const f=document.createDocumentFragment();
+  let i=0;
+  for(const m of t.matchAll(/https?:\/\/[^\s]*[^\s.,;:!?)\]]/g)){
+    if(m.index>i)f.appendChild(document.createTextNode(t.slice(i,m.index)));
+    const a=document.createElement('a');a.href=m[0];a.textContent=m[0];a.target='_blank';a.rel='noopener noreferrer';
+    f.appendChild(a);i=m.index+m[0].length;
+  }
+  if(i<t.length)f.appendChild(document.createTextNode(t.slice(i)));
+  return f;
+}
+async function borrar(id){
+  if(!id||!confirm('¿Borrar este mensaje para los dos?'))return;
+  try{await deleteDoc(doc(col,id))}
+  catch(e){sys(e.code==='permission-denied'?'Las reglas de Firebase aún no permiten borrar.':'No se pudo borrar: '+(e.code||e.message))}
+}
+async function limpiar(){
+  const dias=+$('selLimp').value;
+  if(!confirm(dias?'¿Borrar los mensajes de más de '+dias+' días, para los dos?':'¿Borrar TODOS los mensajes de la sala, para los dos?'))return;
+  try{
+    const q=dias?query(col,where('ts','<',new Date(Date.now()-dias*864e5))):query(col);
+    const snap=await getDocs(q);
+    for(let i=0;i<snap.docs.length;i+=400){
+      const b=writeBatch(db);
+      snap.docs.slice(i,i+400).forEach(x=>b.delete(x.ref));
+      await b.commit();
+    }
+    sys('Se borraron '+snap.size+' mensajes.');
+  }catch(e){sys(e.code==='permission-denied'?'Las reglas de Firebase aún no permiten borrar.':'No se pudo limpiar: '+(e.code||e.message))}
+}
+function pie(d,n,ts){
   const s=document.createElement('small');
   s.textContent=n+' · '+new Date(ts).toLocaleString([],{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+  const x=document.createElement('button');x.className='del';x.textContent='🗑';x.title='Borrar';
+  const id=d.dataset.id;x.onclick=()=>borrar(id);
+  s.appendChild(x);
   d.appendChild(s);
   $('msgs').appendChild(d);$('msgs').scrollTop=1e9;
 }
-function sys(t){const d=document.createElement('div');d.className='sys';d.textContent=t;$('msgs').appendChild(d)}
+function descargar(url,nombreArch){
+  const a=document.createElement('a');a.href=url;a.download=nombreArch||'archivo';
+  document.body.appendChild(a);a.click();a.remove();
+}
+function verFoto(url){$('bigImg').src=url;$('ovImg').style.display='flex'}
+function verApp(texto,nom,url){
+  $('ovTit').textContent=nom;
+  $('fr').srcdoc=texto;
+  $('ovDl').onclick=()=>descargar(url,nom);
+  $('ovApp').style.display='flex';
+}
+
+async function mostrar(h,body,id){
+  const cls=(h.id===yoId||(h.n&&nombre&&h.n.toLowerCase()===nombre.toLowerCase()))?'yo':'otro';
+  const d=nuevo(cls);
+  d.dataset.id=id||'';
+  let k=h.k;
+  // compatibilidad: mensajes viejos con foto guardada como data:image dentro del JSON
+  if(!k){
+    const du=Object.values(h).find(v=>typeof v==='string'&&v.startsWith('data:image/'));
+    if(du){const im=document.createElement('img');im.className='foto';im.src=du;im.onclick=()=>verFoto(du);d.appendChild(im)}
+    if(h.t){const p=document.createElement('div');p.appendChild(conLinks(h.t));d.appendChild(p)}
+    pie(d,h.n||'Otro',h.ts||Date.now());return;
+  }
+  if(k==='img'){
+    const url=URL.createObjectURL(new Blob([body],{type:h.m||'image/jpeg'}));
+    const im=document.createElement('img');im.className='foto';im.src=url;im.onclick=()=>verFoto(url);d.appendChild(im);
+  }
+  if(k==='file'){
+    let data=body;
+    if(h.z){try{data=await gunz(body)}catch(e){data=null}}
+    const card=document.createElement('div');card.className='file';
+    card.innerHTML='<span class="ico"></span><div class="info"><div class="nm"></div><div class="sz"></div></div>';
+    card.querySelector('.ico').textContent=icono(h.f,h.m);
+    card.querySelector('.nm').textContent=h.f||'archivo';
+    card.querySelector('.sz').textContent=fmt(h.s||(data?data.length:0));
+    d.appendChild(card);
+    if(!data){const p=document.createElement('div');p.textContent='Este navegador no puede abrir el archivo.';d.appendChild(p)}
+    else{
+      const url=URL.createObjectURL(new Blob([data],{type:h.m||'application/octet-stream'}));
+      const bar=document.createElement('div');bar.className='fbtn';
+      if(esHtml(h.f,h.m)){
+        const b=document.createElement('button');b.textContent='Abrir';
+        b.onclick=()=>verApp(td.decode(data),h.f||'app.html',url);bar.appendChild(b);
+      }else if(esPdf(h.f,h.m)){
+        const b=document.createElement('button');b.textContent='Abrir';
+        b.onclick=()=>window.open(url,'_blank');bar.appendChild(b);
+      }
+      const dl=document.createElement('button');dl.textContent='Descargar';
+      dl.onclick=()=>descargar(url,h.f);bar.appendChild(dl);
+      d.appendChild(bar);
+    }
+  }
+  if(h.t){const p=document.createElement('div');p.appendChild(conLinks(h.t));d.appendChild(p)}
+  pie(d,h.n,h.ts);
+}
+function sys(t){const d=document.createElement('div');d.className='sys';d.textContent=t;$('msgs').appendChild(d);$('msgs').scrollTop=1e9}
 
 $('btnEntrar').onclick=entrar;
-$('btnEnviar').onclick=enviar;
-$('txt').onkeydown=e=>{if(e.key==='Enter')enviar()};
+$('estado').textContent='Listo';
+const pintaModo=()=>{$('modo').textContent=document.documentElement.classList.contains('dark')?'☀️':'🌙'};
+$('modo').onclick=()=>{const d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('chat_modo',d?'dark':'light')}catch(e){}pintaModo()};
+pintaModo();
+window.__appOK=true;
+$('btnEnviar').onclick=enviarTexto;
+$('txt').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();enviarTexto()}};
+$('btnEnviar').onpointerdown=e=>e.preventDefault(); // que el boton no robe el foco antes de tiempo
+$('btnFoto').onclick=()=>$('inFoto').click();
+$('btnArch').onclick=()=>$('inArch').click();
+$('inFoto').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f)await enviarFoto(f)};
+$('inArch').onchange=async e=>{const fs=[...e.target.files];e.target.value='';for(const f of fs)await enviarArchivo(f)};
+$('btnLimp').onclick=limpiar;
+// pegar capturas (Ctrl+V) y arrastrar archivos
+document.addEventListener('paste',e=>{
+  if($('chat').style.display!=='block')return;
+  const it=[...(e.clipboardData?e.clipboardData.items:[])].find(i=>i.type.startsWith('image/'));
+  const f=it&&it.getAsFile();
+  if(f){e.preventDefault();enviarFoto(f)}
+});
+$('chat').addEventListener('dragover',e=>e.preventDefault());
+$('chat').addEventListener('drop',async e=>{
+  e.preventDefault();
+  for(const f of e.dataTransfer.files){if(f.type.startsWith('image/'))await enviarFoto(f);else await enviarArchivo(f)}
+});
+$('ovImg').onclick=()=>{$('ovImg').style.display='none'};
+$('ovX').onclick=()=>{$('ovApp').style.display='none';$('fr').srcdoc=''};
 try{$('nombre').value=localStorage.getItem('chat_nombre')||'';$('sala').value=localStorage.getItem('chat_sala')||''}catch(e){}
 </script>
 </body>
 </html>
+      
